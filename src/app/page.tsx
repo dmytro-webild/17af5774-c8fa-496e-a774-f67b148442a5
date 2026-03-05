@@ -127,6 +127,41 @@ export default function LandingPage() {
     setProcessSteps(processSteps.filter((_, i) => i !== index));
   };
 
+  const handleYouTubeClick = (href: string) => {
+    const videoId = href.includes('youtube.com') ? href.split('v=')[1]?.split('&')[0] : href.split('/').pop();
+    if (videoId) {
+      const modal = document.createElement('div');
+      modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4';
+      modal.innerHTML = `
+        <div class="relative w-full max-w-4xl aspect-video bg-black rounded-lg overflow-hidden shadow-2xl">
+          <iframe
+            width="100%"
+            height="100%"
+            src="https://www.youtube.com/embed/${videoId}"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            style="border: none;"
+          ></iframe>
+          <button
+            onclick="this.parentElement.parentElement.remove()"
+            class="absolute top-4 right-4 bg-white/20 hover:bg-white/40 text-white rounded-full w-10 h-10 flex items-center justify-center text-2xl transition"
+          >
+            ✕
+          </button>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      modal.onclick = (e) => {
+        if (e.target === modal) modal.remove();
+      };
+    } else {
+      window.open(href, '_blank');
+    }
+  };
+
   return (
     <ThemeProvider
       defaultButtonVariant="hover-magnetic"
@@ -247,7 +282,10 @@ export default function LandingPage() {
           tagAnimation="slide-up"
           title="Découvrez Notre Univers Créatif"
           buttons={[
-            { text: "Regarder le showreel complet", href: "https://www.youtube.com/watch?v=xahfNqd29mY" },
+            { text: "Regarder le showreel complet", href: "#", onClick: (e) => {
+              e?.preventDefault?.();
+              handleYouTubeClick('https://www.youtube.com/watch?v=xahfNqd29mY');
+            }},
             { text: "Visiter notre chaîne YouTube", href: "https://www.youtube.com/@Ink.Frames.Studio" }
           ]}
           buttonAnimation="slide-up"
