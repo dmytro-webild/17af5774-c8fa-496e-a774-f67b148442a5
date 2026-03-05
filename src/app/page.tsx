@@ -33,19 +33,20 @@ export default function LandingPage() {
   const [loginAttempts, setLoginAttempts] = useState(0);
   const [isLocked, setIsLocked] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
-  const [loginForm, setLoginForm] = useState({ password: '' });
+  const [loginForm, setLoginForm] = useState({ email: '', password: '' });
 
-  const ADMIN_PASSWORD = 'ink-frames-admin';
+  const ADMIN_EMAIL = 'inkframesstudio@gmail.com';
+  const ADMIN_PASSWORD = 'AR0512199931000';
   const MAX_ATTEMPTS = 3;
   const LOCK_DURATION = 300000; // 5 minutes
 
   const handleLoginAttempt = () => {
-    if (loginForm.password === ADMIN_PASSWORD) {
+    if (loginForm.email === ADMIN_EMAIL && loginForm.password === ADMIN_PASSWORD) {
       setIsAuthenticated(true);
       setLoginAttempts(0);
       setIsLocked(false);
       setShowLoginModal(false);
-      setLoginForm({ password: '' });
+      setLoginForm({ email: '', password: '' });
     } else {
       const newAttempts = loginAttempts + 1;
       setLoginAttempts(newAttempts);
@@ -54,7 +55,7 @@ export default function LandingPage() {
         setTimeout(() => {
           setIsLocked(false);
           setLoginAttempts(0);
-          setLoginForm({ password: '' });
+          setLoginForm({ email: '', password: '' });
         }, LOCK_DURATION);
       }
     }
@@ -179,7 +180,7 @@ export default function LandingPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
           <div className="bg-card rounded-lg p-8 w-full max-w-sm mx-4 shadow-2xl">
             <h2 className="text-2xl font-bold text-foreground mb-4">Accès Sécurisé</h2>
-            <p className="text-foreground/70 mb-6">Veuillez entrer votre mot de passe administrateur.</p>
+            <p className="text-foreground/70 mb-6">Veuillez entrer vos identifiants administrateur.</p>
             {isLocked && (
               <div className="mb-4 p-3 bg-red-500/20 border border-red-500 rounded text-red-500 text-sm">
                 Trop de tentatives. Veuillez réessayer dans 5 minutes.
@@ -191,10 +192,18 @@ export default function LandingPage() {
               </div>
             )}
             <input
+              type="email"
+              placeholder="Email"
+              value={loginForm.email}
+              onChange={(e) => setLoginForm({ ...loginForm, email: e.target.value })}
+              disabled={isLocked}
+              className="w-full px-4 py-2 mb-3 bg-background border border-foreground/20 rounded-lg text-foreground placeholder-foreground/50 disabled:opacity-50"
+            />
+            <input
               type="password"
               placeholder="Mot de passe"
               value={loginForm.password}
-              onChange={(e) => setLoginForm({ password: e.target.value })}
+              onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })}
               onKeyPress={(e) => e.key === 'Enter' && !isLocked && handleLoginAttempt()}
               disabled={isLocked}
               className="w-full px-4 py-2 mb-4 bg-background border border-foreground/20 rounded-lg text-foreground placeholder-foreground/50 disabled:opacity-50"
@@ -203,7 +212,7 @@ export default function LandingPage() {
               <button
                 onClick={() => {
                   setShowLoginModal(false);
-                  setLoginForm({ password: '' });
+                  setLoginForm({ email: '', password: '' });
                 }}
                 className="flex-1 px-4 py-2 bg-secondary-cta text-secondary-cta-text rounded-lg font-semibold hover:opacity-80 transition disabled:opacity-50"
                 disabled={isLocked}

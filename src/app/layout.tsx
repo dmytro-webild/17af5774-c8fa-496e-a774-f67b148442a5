@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import "./styles/variables.css";
 import "./globals.css";
+import "./styles/variables.css";
+import "./styles/base.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Ink Frames Studio - Production Audiovisuelle",  description: "Studio audiovisuel créatif spécialisé en production vidéo, photographie, animation et design sonore."
-};
+  title: "Ink Frames Studio - Production Audiovisuelle",  description: "Studio de production audiovisuelle créative. Services de vidéo, photographie, animation et post-production."};
 
 export default function RootLayout({
   children,
@@ -16,12 +16,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fr">
-      <head>
-        <script async src="https://www.youtube.com/iframe_api"></script>
-      </head>
-      <body className={inter.className}>
-        {children}
-      
+      <body className={inter.className}>{children}
         <script
           dangerouslySetInnerHTML={{
             __html: `
