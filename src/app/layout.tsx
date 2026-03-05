@@ -7,7 +7,8 @@ import "./styles/base.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Ink Frames Studio - Production Audiovisuelle",  description: "Studio de production audiovisuelle créative. Services de vidéo, photographie, animation et post-production."};
+  title: "Ink Frames Studio - Production Audiovisuelle",  description: "Studio de production audiovisuelle créative. Services de vidéo, photographie, animation et post-production."
+};
 
 export default function RootLayout({
   children,
@@ -16,6 +17,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fr">
+      <head>
+        <script async src="https://www.youtube.com/iframe_api"></script>
+      </head>
       <body className={inter.className}>{children}
         <script
           dangerouslySetInnerHTML={{
