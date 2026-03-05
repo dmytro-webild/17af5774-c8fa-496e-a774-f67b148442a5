@@ -9,7 +9,7 @@ import ProductCardFour from '@/components/sections/product/ProductCardFour';
 import SocialProofOne from '@/components/sections/socialProof/SocialProofOne';
 import ContactSplitForm from '@/components/sections/contact/ContactSplitForm';
 import FooterSimple from '@/components/sections/footer/FooterSimple';
-import { Sparkles, Play, Zap, Users, Lightbulb, Film, Network } from 'lucide-react';
+import { Sparkles, Play, Zap, Users, Lightbulb, Film, Network, Youtube } from 'lucide-react';
 
 export default function LandingPage() {
   return (
@@ -68,7 +68,8 @@ export default function LandingPage() {
           tagAnimation="slide-up"
           title="Découvrez Notre Univers Créatif"
           buttons={[
-            { text: "Regarder le showreel complet", href: "https://www.youtube.com/watch?v=xahfNqd29mY" }
+            { text: "Regarder le showreel complet", href: "https://www.youtube.com/watch?v=xahfNqd29mY" },
+            { text: "Visiter notre chaîne YouTube", href: "https://www.youtube.com/@Ink.Frames.StudioLOCKED_SELECTION" }
           ]}
           buttonAnimation="slide-up"
           useInvertedBackground={false}
@@ -210,7 +211,8 @@ export default function LandingPage() {
               title: "Suivez-nous",              items: [
                 { label: "LinkedIn", href: "https://www.linkedin.com/in/anthony-riga-b197361a5/" },
                 { label: "Instagram", href: "https://www.instagram.com/ink.frames.studio/" },
-                { label: "TikTok", href: "https://www.tiktok.com/@inkframesstudio" }
+                { label: "TikTok", href: "https://www.tiktok.com/@inkframesstudio" },
+                { label: "YouTube", href: "https://www.youtube.com/@Ink.Frames.StudioLOCKED_SELECTION" }
               ]
             },
             {
