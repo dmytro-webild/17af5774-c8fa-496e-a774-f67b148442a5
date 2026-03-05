@@ -270,7 +270,8 @@ export default function LandingPage() {
           tagAnimation="slide-up"
           background={{ variant: "sparkles-gradient" }}
           buttons={[
-            { text: "Commencer un projet", href: "contact" }
+            { text: "Commencer un projet", href: "contact" },
+            { text: "Voir nos services", href: "services" }
           ]}
           buttonAnimation="slide-up"
           mediaItems={[
