@@ -307,7 +307,7 @@ export default function LandingPage() {
         <div className="relative">
           <FeatureCardThree
             title="Nos Services"
-            description="Nous accompagnons vos projets à travers une gamme complète de services audiovisuels créatifs"
+            description="Sept services audiovisuels pour transformer votre vision en réalité impactante"
             tag="Services Créatifs"
             tagIcon={Zap}
             tagAnimation="slide-up"
