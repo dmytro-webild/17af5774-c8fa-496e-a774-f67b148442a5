@@ -294,9 +294,6 @@ export default function LandingPage() {
           buttons={[
             { text: "Regarder le showreel complet", href: "#", onClick: () => {
               handleYouTubeClick('https://www.youtube.com/watch?v=xahfNqd29mY');
-            }},
-            { text: "Visiter notre chaîne YouTube", href: "https://www.youtube.com/@Ink.Frames.Studio", onClick: () => {
-              window.open('https://www.youtube.com/@Ink.Frames.Studio', '_blank');
             }}
           ]}
           buttonAnimation="slide-up"
@@ -429,8 +426,7 @@ export default function LandingPage() {
               title: "Suivez-nous",              items: [
                 { label: "LinkedIn", href: "https://www.linkedin.com/in/anthony-riga-b197361a5/" },
                 { label: "Instagram", href: "https://www.instagram.com/ink.frames.studio/" },
-                { label: "TikTok", href: "https://www.tiktok.com/@inkframesstudio" },
-                { label: "YouTube", href: "https://www.youtube.com/@Ink.Frames.Studio" }
+                { label: "TikTok", href: "https://www.tiktok.com/@inkframesstudio" }
               ]
             },
             {
