@@ -5,10 +5,9 @@ import NavbarStyleApple from '@/components/navbar/NavbarStyleApple/NavbarStyleAp
 import HeroBillboardCarousel from '@/components/sections/hero/HeroBillboardCarousel';
 import TextAbout from '@/components/sections/about/TextAbout';
 import FeatureCardThree from '@/components/sections/feature/featureCardThree/FeatureCardThree';
-import ProductCardFour from '@/components/sections/product/ProductCardFour';
 import ContactSplitForm from '@/components/sections/contact/ContactSplitForm';
 import FooterSimple from '@/components/sections/footer/FooterSimple';
-import { Sparkles, Play, Zap, Users, Lightbulb, Film } from 'lucide-react';
+import { Sparkles, Play, Zap, Users, Lightbulb } from 'lucide-react';
 import { useState } from 'react';
 import Link from 'next/link';
 
@@ -28,13 +27,6 @@ export default function LandingPage() {
     { id: "02", title: "Créer la direction artistique", description: "Élaboration d'une direction artistique cohérente et captivante", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=1", imageAlt: "Direction artistique" },
     { id: "03", title: "Produire les images et le son", description: "Production de contenu visuel et sonore de qualité professionnelle", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=2", imageAlt: "Production audiovisuelle" },
     { id: "04", title: "Livrer un contenu impactant", description: "Finalisation et livraison d'un contenu visuel mémorable et efficace", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=3", imageAlt: "Contenu final" }
-  ]);
-
-  const [portfolio, setPortfolio] = useState([
-    { id: "project-1", name: "Campagne Vidéo Commerciale", price: "Production", variant: "Vidéo professionnelle", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=4", imageAlt: "Projet campagne vidéo", isFavorited: false },
-    { id: "project-2", name: "Reportage Photographique", price: "Photography", variant: "Portfolio visuel", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=5", imageAlt: "Projet photographie", isFavorited: false },
-    { id: "project-3", name: "Animation Motion Design", price: "Animation", variant: "Motion & 3D", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=6", imageAlt: "Projet animation", isFavorited: false },
-    { id: "project-4", name: "Production Musicale", price: "Audio", variant: "Design sonore", imageSrc: "http://img.b2bpic.net/free-photo/digital-mixer-recording-studio-with-computer-recording-music-background-sound-engineer-work-concept-creativity-show-business_169016-4693.jpg?_wi=2", imageAlt: "Projet production sonore", isFavorited: false }
   ]);
 
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -135,36 +127,6 @@ export default function LandingPage() {
     setProcessSteps(processSteps.filter((_, i) => i !== index));
   };
 
-  const addPortfolioItem = () => {
-    if (!isAuthenticated) {
-      setShowLoginModal(true);
-      return;
-    }
-    const newItem = {
-      id: `project-${portfolio.length + 1}`,
-      name: "Nouveau Projet",      price: "Catégorie",      variant: "Type de projet",      imageSrc: "",      imageAlt: "Nouveau projet",      isFavorited: false
-    };
-    setPortfolio([...portfolio, newItem]);
-  };
-
-  const updatePortfolioItem = (index: number, field: string, value: string) => {
-    if (!isAuthenticated) {
-      setShowLoginModal(true);
-      return;
-    }
-    const updated = [...portfolio];
-    updated[index] = { ...updated[index], [field]: value };
-    setPortfolio(updated);
-  };
-
-  const deletePortfolioItem = (index: number) => {
-    if (!isAuthenticated) {
-      setShowLoginModal(true);
-      return;
-    }
-    setPortfolio(portfolio.filter((_, i) => i !== index));
-  };
-
   return (
     <ThemeProvider
       defaultButtonVariant="hover-magnetic"
@@ -250,7 +212,6 @@ export default function LandingPage() {
           navItems={[
             { name: "Services", id: "services" },
             { name: "À Propos", id: "about" },
-            { name: "Portfolio", id: "portfolio" },
             { name: "Contact", id: "contact" }
           ]}
         />
@@ -265,7 +226,6 @@ export default function LandingPage() {
           tagAnimation="slide-up"
           background={{ variant: "sparkles-gradient" }}
           buttons={[
-            { text: "Voir les projets", href: "portfolio" },
             { text: "Commencer un projet", href: "contact" }
           ]}
           buttonAnimation="slide-up"
@@ -385,44 +345,6 @@ export default function LandingPage() {
         </div>
       </div>
 
-      <div id="portfolio" data-section="portfolio">
-        <div className="relative">
-          <ProductCardFour
-            title="Notre Portfolio"
-            description="Découvrez nos projets audiovisuels et les histoires visuelles que nous avons créées"
-            tag="Projets"
-            tagIcon={Film}
-            tagAnimation="slide-up"
-            products={portfolio}
-            textboxLayout="default"
-            gridVariant="uniform-all-items-equal"
-            animationType="slide-up"
-            carouselMode="buttons"
-            useInvertedBackground={false}
-            ariaLabel="Section portfolio"
-          />
-          {isAuthenticated && (
-            <div className="flex gap-2 justify-center mt-8">
-              <button
-                onClick={addPortfolioItem}
-                className="px-6 py-3 bg-primary-cta text-primary-cta-text rounded-lg font-semibold hover:opacity-80 transition"
-              >
-                + Ajouter un projet
-              </button>
-              <button
-                onClick={() => setPortfolio(portfolio.map((p, i) => ({
-                  ...p,
-                  imageSrc: prompt(`Entrez l'URL de l'image pour "${p.name}"`, p.imageSrc) || p.imageSrc
-                })))}
-                className="px-6 py-3 bg-secondary-cta text-secondary-cta-text rounded-lg font-semibold hover:opacity-80 transition"
-              >
-                📸 Gérer les images
-              </button>
-            </div>
-          )}
-        </div>
-      </div>
-
       <div id="contact" data-section="contact">
         <ContactSplitForm
           title="Commençons votre projet"
@@ -451,7 +373,6 @@ export default function LandingPage() {
               title: "Studio",              items: [
                 { label: "À Propos", href: "#about" },
                 { label: "Services", href: "#services" },
-                { label: "Portfolio", href: "#portfolio" },
                 { label: "Contact", href: "#contact" }
               ]
             },
