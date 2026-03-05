@@ -295,7 +295,9 @@ export default function LandingPage() {
             { text: "Regarder le showreel complet", href: "#", onClick: () => {
               handleYouTubeClick('https://www.youtube.com/watch?v=xahfNqd29mY');
             }},
-            { text: "Visiter notre chaîne YouTube", href: "https://www.youtube.com/@Ink.Frames.Studio" }
+            { text: "Visiter notre chaîne YouTube", href: "https://www.youtube.com/@Ink.Frames.Studio", onClick: () => {
+              window.open('https://www.youtube.com/@Ink.Frames.Studio', '_blank');
+            }}
           ]}
           buttonAnimation="slide-up"
           useInvertedBackground={false}
