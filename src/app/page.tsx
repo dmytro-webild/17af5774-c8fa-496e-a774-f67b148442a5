@@ -52,10 +52,10 @@ export default function LandingPage() {
           buttonAnimation="slide-up"
           mediaItems={[
             { imageSrc: "https://webuild-dev.s3.eu-north-1.amazonaws.com/users/user_3AUMMLZxDgMkq8L9wreiohjEcgj/uploaded-1772718989120-u3bjsskr.png", imageAlt: "Ink Frames Studio Logo - Arbre bleu sur île flottante" },
-            { imageSrc: "http://img.b2bpic.net/free-photo/filmstrips-with-popcorn-camera_23-2147807388.jpg", imageAlt: "Studio audiovisuel créatif" },
-            { imageSrc: "http://img.b2bpic.net/free-photo/professional-camera-tripod_1268-20722.jpg", imageAlt: "Production vidéo professionnelle" },
-            { imageSrc: "http://img.b2bpic.net/free-photo/young-woman-looking-camera-red-background-high-quality-photo_114579-60919.jpg", imageAlt: "Photographie créative" },
-            { imageSrc: "http://img.b2bpic.net/free-photo/software-developer-home-office-coding-desktop-using-ai-powered-script_482257-121012.jpg", imageAlt: "Animation et motion design" }
+            { imageSrc: "http://img.b2bpic.net/free-photo/filmstrips-with-popcorn-camera_23-2147807388.jpg?_wi=1", imageAlt: "Studio audiovisuel créatif" },
+            { imageSrc: "http://img.b2bpic.net/free-photo/professional-camera-tripod_1268-20722.jpg?_wi=1", imageAlt: "Production vidéo professionnelle" },
+            { imageSrc: "http://img.b2bpic.net/free-photo/young-woman-looking-camera-red-background-high-quality-photo_114579-60919.jpg?_wi=1", imageAlt: "Photographie créative" },
+            { imageSrc: "http://img.b2bpic.net/free-photo/software-developer-home-office-coding-desktop-using-ai-powered-script_482257-121012.jpg?_wi=1", imageAlt: "Animation et motion design" }
           ]}
           ariaLabel="Section héros - Ink Frames Studio"
         />
@@ -84,12 +84,12 @@ export default function LandingPage() {
           tagIcon={Zap}
           tagAnimation="slide-up"
           features={[
-            { id: "01", title: "Production Vidéo", description: "Création d'images fortes et de récits visuels captivants pour vos projets", imageSrc: "http://img.b2bpic.net/free-photo/professional-camera-tripod_1268-20722.jpg", imageAlt: "Production vidéo" },
-            { id: "02", title: "Photographie", description: "Capture de moments uniques transformés en œuvres visuelles mémorables", imageSrc: "http://img.b2bpic.net/free-photo/young-woman-looking-camera-red-background-high-quality-photo_114579-60919.jpg", imageAlt: "Photographie professionnelle" },
-            { id: "03", title: "Animation & Motion Design", description: "Animation 2D/3D et motion design pour donner vie à vos idées", imageSrc: "http://img.b2bpic.net/free-photo/software-developer-home-office-coding-desktop-using-ai-powered-script_482257-121012.jpg", imageAlt: "Animation et motion design" },
-            { id: "04", title: "Production Sonore", description: "Création de bande sonore, prise de son et design audio immersif", imageSrc: "http://img.b2bpic.net/free-photo/digital-mixer-recording-studio-with-computer-recording-music-background-sound-engineer-work-concept-creativity-show-business_169016-4693.jpg", imageAlt: "Production sonore" },
-            { id: "05", title: "Montage & Post-Production", description: "Montage vidéo professionnel et post-production créative", imageSrc: "http://img.b2bpic.net/free-photo/professional-camera-tripod_1268-20722.jpg", imageAlt: "Montage vidéo" },
-            { id: "06", title: "Storytelling & Narration", description: "Écriture scénaristique et narration visuelle pour raconter votre histoire", imageSrc: "http://img.b2bpic.net/free-photo/filmstrips-with-popcorn-camera_23-2147807388.jpg", imageAlt: "Storytelling créatif" }
+            { id: "01", title: "Production Vidéo", description: "Création d'images fortes et de récits visuels captivants pour vos projets", imageSrc: "http://img.b2bpic.net/free-photo/professional-camera-tripod_1268-20722.jpg?_wi=2", imageAlt: "Production vidéo" },
+            { id: "02", title: "Photographie", description: "Capture de moments uniques transformés en œuvres visuelles mémorables", imageSrc: "http://img.b2bpic.net/free-photo/young-woman-looking-camera-red-background-high-quality-photo_114579-60919.jpg?_wi=2", imageAlt: "Photographie professionnelle" },
+            { id: "03", title: "Animation & Motion Design", description: "Animation 2D/3D et motion design pour donner vie à vos idées", imageSrc: "http://img.b2bpic.net/free-photo/software-developer-home-office-coding-desktop-using-ai-powered-script_482257-121012.jpg?_wi=2", imageAlt: "Animation et motion design" },
+            { id: "04", title: "Production Sonore", description: "Création de bande sonore, prise de son et design audio immersif", imageSrc: "http://img.b2bpic.net/free-photo/digital-mixer-recording-studio-with-computer-recording-music-background-sound-engineer-work-concept-creativity-show-business_169016-4693.jpg?_wi=1", imageAlt: "Production sonore" },
+            { id: "05", title: "Montage & Post-Production", description: "Montage vidéo professionnel et post-production créative", imageSrc: "http://img.b2bpic.net/free-photo/professional-camera-tripod_1268-20722.jpg?_wi=3", imageAlt: "Montage vidéo" },
+            { id: "06", title: "Storytelling & Narration", description: "Écriture scénaristique et narration visuelle pour raconter votre histoire", imageSrc: "http://img.b2bpic.net/free-photo/filmstrips-with-popcorn-camera_23-2147807388.jpg?_wi=2", imageAlt: "Storytelling créatif" }
           ]}
           textboxLayout="default"
           gridVariant="bento-grid"
@@ -122,10 +122,10 @@ export default function LandingPage() {
           tagIcon={Lightbulb}
           tagAnimation="slide-up"
           features={[
-            { id: "01", title: "Comprendre votre projet", description: "Découverte approfondie de votre vision, vos objectifs et votre audience", imageSrc: "http://img.b2bpic.net/free-photo/filmstrips-with-popcorn-camera_23-2147807388.jpg", imageAlt: "Découverte du projet" },
-            { id: "02", title: "Créer la direction artistique", description: "Élaboration d'une direction artistique cohérente et captivante", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg", imageAlt: "Direction artistique" },
-            { id: "03", title: "Produire les images et le son", description: "Production de contenu visuel et sonore de qualité professionnelle", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg", imageAlt: "Production audiovisuelle" },
-            { id: "04", title: "Livrer un contenu impactant", description: "Finalisation et livraison d'un contenu visuel mémorable et efficace", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg", imageAlt: "Contenu final" }
+            { id: "01", title: "Comprendre votre projet", description: "Découverte approfondie de votre vision, vos objectifs et votre audience", imageSrc: "http://img.b2bpic.net/free-photo/filmstrips-with-popcorn-camera_23-2147807388.jpg?_wi=3", imageAlt: "Découverte du projet" },
+            { id: "02", title: "Créer la direction artistique", description: "Élaboration d'une direction artistique cohérente et captivante", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=1", imageAlt: "Direction artistique" },
+            { id: "03", title: "Produire les images et le son", description: "Production de contenu visuel et sonore de qualité professionnelle", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=2", imageAlt: "Production audiovisuelle" },
+            { id: "04", title: "Livrer un contenu impactant", description: "Finalisation et livraison d'un contenu visuel mémorable et efficace", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=3", imageAlt: "Contenu final" }
           ]}
           textboxLayout="default"
           gridVariant="timeline"
@@ -143,10 +143,10 @@ export default function LandingPage() {
           tagIcon={Film}
           tagAnimation="slide-up"
           products={[
-            { id: "project-1", name: "Campagne Vidéo Commerciale", price: "Production", variant: "Vidéo professionnelle", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg", imageAlt: "Projet campagne vidéo", isFavorited: false },
-            { id: "project-2", name: "Reportage Photographique", price: "Photography", variant: "Portfolio visuel", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg", imageAlt: "Projet photographie", isFavorited: false },
-            { id: "project-3", name: "Animation Motion Design", price: "Animation", variant: "Motion & 3D", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg", imageAlt: "Projet animation", isFavorited: false },
-            { id: "project-4", name: "Production Musicale", price: "Audio", variant: "Design sonore", imageSrc: "http://img.b2bpic.net/free-photo/digital-mixer-recording-studio-with-computer-recording-music-background-sound-engineer-work-concept-creativity-show-business_169016-4693.jpg", imageAlt: "Projet production sonore", isFavorited: false }
+            { id: "project-1", name: "Campagne Vidéo Commerciale", price: "Production", variant: "Vidéo professionnelle", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=4", imageAlt: "Projet campagne vidéo", isFavorited: false },
+            { id: "project-2", name: "Reportage Photographique", price: "Photography", variant: "Portfolio visuel", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=5", imageAlt: "Projet photographie", isFavorited: false },
+            { id: "project-3", name: "Animation Motion Design", price: "Animation", variant: "Motion & 3D", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=6", imageAlt: "Projet animation", isFavorited: false },
+            { id: "project-4", name: "Production Musicale", price: "Audio", variant: "Design sonore", imageSrc: "http://img.b2bpic.net/free-photo/digital-mixer-recording-studio-with-computer-recording-music-background-sound-engineer-work-concept-creativity-show-business_169016-4693.jpg?_wi=2", imageAlt: "Projet production sonore", isFavorited: false }
           ]}
           textboxLayout="default"
           gridVariant="uniform-all-items-equal"
