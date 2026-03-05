@@ -248,7 +248,7 @@ export default function LandingPage() {
           title="Découvrez Notre Univers Créatif"
           buttons={[
             { text: "Regarder le showreel complet", href: "https://www.youtube.com/watch?v=xahfNqd29mY" },
-            { text: "Visiter notre chaîne YouTube", href: "https://www.youtube.com/@Ink.Frames.StudioLOCKED_SELECTION" }
+            { text: "Visiter notre chaîne YouTube", href: "https://www.youtube.com/@Ink.Frames.Studio" }
           ]}
           buttonAnimation="slide-up"
           useInvertedBackground={false}
@@ -381,7 +381,7 @@ export default function LandingPage() {
                 { label: "LinkedIn", href: "https://www.linkedin.com/in/anthony-riga-b197361a5/" },
                 { label: "Instagram", href: "https://www.instagram.com/ink.frames.studio/" },
                 { label: "TikTok", href: "https://www.tiktok.com/@inkframesstudio" },
-                { label: "YouTube", href: "https://www.youtube.com/@Ink.Frames.StudioLOCKED_SELECTION" }
+                { label: "YouTube", href: "https://www.youtube.com/@Ink.Frames.Studio" }
               ]
             },
             {

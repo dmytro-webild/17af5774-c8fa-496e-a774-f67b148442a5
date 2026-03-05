@@ -16,6 +16,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fr">
+      <head>
+        <script async src="https://www.youtube.com/iframe_api"></script>
+      </head>
       <body className={inter.className}>
         {children}
       
