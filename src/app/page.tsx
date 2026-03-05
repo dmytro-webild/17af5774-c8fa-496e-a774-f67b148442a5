@@ -6,10 +6,9 @@ import HeroBillboardCarousel from '@/components/sections/hero/HeroBillboardCarou
 import TextAbout from '@/components/sections/about/TextAbout';
 import FeatureCardThree from '@/components/sections/feature/featureCardThree/FeatureCardThree';
 import ProductCardFour from '@/components/sections/product/ProductCardFour';
-import SocialProofOne from '@/components/sections/socialProof/SocialProofOne';
 import ContactSplitForm from '@/components/sections/contact/ContactSplitForm';
 import FooterSimple from '@/components/sections/footer/FooterSimple';
-import { Sparkles, Play, Zap, Users, Lightbulb, Film, Network, Youtube } from 'lucide-react';
+import { Sparkles, Play, Zap, Users, Lightbulb, Film } from 'lucide-react';
 
 export default function LandingPage() {
   return (
@@ -156,22 +155,6 @@ export default function LandingPage() {
           carouselMode="buttons"
           useInvertedBackground={false}
           ariaLabel="Section portfolio"
-        />
-      </div>
-
-      <div id="socialproof" data-section="socialproof">
-        <SocialProofOne
-          title="Partenaires & Collaborateurs"
-          description="Nous travaillons avec les meilleurs pour créer des expériences audiovisuelles exceptionnelles"
-          tag="Réseau Créatif"
-          tagIcon={Network}
-          tagAnimation="slide-up"
-          names={["Production Créative", "Réalisation Audiovisuelle", "Studio Numérique", "Motion Studio", "Creative Agency", "Production House", "Visual Studio", "Digital Media"]}
-          textboxLayout="default"
-          useInvertedBackground={true}
-          speed={40}
-          showCard={true}
-          ariaLabel="Section preuve sociale"
         />
       </div>
 
