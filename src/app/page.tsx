@@ -89,7 +89,8 @@ export default function LandingPage() {
             { id: "03", title: "Animation & Motion Design", description: "Animation 2D/3D et motion design pour donner vie à vos idées", imageSrc: "http://img.b2bpic.net/free-photo/software-developer-home-office-coding-desktop-using-ai-powered-script_482257-121012.jpg?_wi=2", imageAlt: "Animation et motion design" },
             { id: "04", title: "Production Sonore", description: "Création de bande sonore, prise de son et design audio immersif", imageSrc: "http://img.b2bpic.net/free-photo/digital-mixer-recording-studio-with-computer-recording-music-background-sound-engineer-work-concept-creativity-show-business_169016-4693.jpg?_wi=1", imageAlt: "Production sonore" },
             { id: "05", title: "Montage & Post-Production", description: "Montage vidéo professionnel et post-production créative", imageSrc: "http://img.b2bpic.net/free-photo/professional-camera-tripod_1268-20722.jpg?_wi=3", imageAlt: "Montage vidéo" },
-            { id: "06", title: "Storytelling & Narration", description: "Écriture scénaristique et narration visuelle pour raconter votre histoire", imageSrc: "http://img.b2bpic.net/free-photo/filmstrips-with-popcorn-camera_23-2147807388.jpg?_wi=2", imageAlt: "Storytelling créatif" }
+            { id: "06", title: "Storytelling & Narration", description: "Écriture scénaristique et narration visuelle pour raconter votre histoire", imageSrc: "http://img.b2bpic.net/free-photo/filmstrips-with-popcorn-camera_23-2147807388.jpg?_wi=2", imageAlt: "Storytelling créatif" },
+            { id: "07", title: "Catering pour Tournages", description: "Service de catering professionnel adapté aux besoins de vos équipes de production", imageSrc: "http://img.b2bpic.net/free-photo/professional-camera-tripod_1268-20722.jpg?_wi=4", imageAlt: "Catering pour tournages" }
           ]}
           textboxLayout="default"
           gridVariant="bento-grid"
