@@ -1,14 +1,24 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Libre_Baskerville } from "next/font/google";
 import "./globals.css";
 import "./styles/variables.css";
 import "./styles/base.css";
 
-const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Ink Frames Studio - Production Audiovisuelle",  description: "Studio de production audiovisuelle créative. Services de vidéo, photographie, animation et post-production."
 };
+
+const libreBaskerville = Libre_Baskerville({
+  variable: "--font-libre-baskerville",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+});
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
 
 export default function RootLayout({
   children,
@@ -20,7 +30,7 @@ export default function RootLayout({
       <head>
         <script async src="https://www.youtube.com/iframe_api"></script>
       </head>
-      <body className={inter.className}>{children}
+      <body className={`${libreBaskerville.variable} ${inter.variable} antialiased`}>{children}
         <script
           dangerouslySetInnerHTML={{
             __html: `
