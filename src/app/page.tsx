@@ -129,9 +129,7 @@ export default function LandingPage() {
   };
 
   const handleYouTubeClick = (href: string) => {
-    const videoId = href.includes('youtu.be') 
-      ? href.split('/').pop()?.split('?')[0]
-      : href.split('v=')[1]?.split('&')[0];
+    const videoId = href.includes('youtube.com') ? href.split('v=')[1]?.split('&')[0] : href.split('/').pop();
     if (videoId) {
       const modal = document.createElement('div');
       modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4';
@@ -144,7 +142,7 @@ export default function LandingPage() {
             title="YouTube video player"
             frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="no-referrer"
+            referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen
             style="border: none;"
           ></iframe>
@@ -295,10 +293,10 @@ export default function LandingPage() {
           title="Découvrez Notre Univers Créatif"
           buttons={[
             { text: "Regarder le showreel complet", href: "#", onClick: () => {
-              handleYouTubeClick('https://youtu.be/xahfNqd29mY');
+              handleYouTubeClick('https://www.youtube.com/watch?v=xahfNqd29mY');
             }},
-            { text: "Visiter notre chaîne YouTube", href: "https://www.youtube.com/@Ink.Frames.StudioLOCKED_SELECTION", onClick: () => {
-              window.open('https://www.youtube.com/@Ink.Frames.StudioLOCKED_SELECTION', '_blank');
+            { text: "Visiter notre chaîne YouTube", href: "https://www.youtube.com/@Ink.Frames.Studio", onClick: () => {
+              window.open('https://www.youtube.com/@Ink.Frames.Studio', '_blank');
             }}
           ]}
           buttonAnimation="slide-up"
@@ -432,7 +430,7 @@ export default function LandingPage() {
                 { label: "LinkedIn", href: "https://www.linkedin.com/in/anthony-riga-b197361a5/" },
                 { label: "Instagram", href: "https://www.instagram.com/ink.frames.studio/" },
                 { label: "TikTok", href: "https://www.tiktok.com/@inkframesstudio" },
-                { label: "YouTube", href: "https://www.youtube.com/@Ink.Frames.StudioLOCKED_SELECTION" }
+                { label: "YouTube", href: "https://www.youtube.com/@Ink.Frames.Studio" }
               ]
             },
             {
