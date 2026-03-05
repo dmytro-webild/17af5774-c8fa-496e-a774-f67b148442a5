@@ -6,7 +6,8 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Ink Frames Studio - Production Audiovisuelle",  description: "Studio audiovisuel créatif spécialisé en production vidéo, photographie, animation et design sonore."};
+  title: "Ink Frames Studio - Production Audiovisuelle",  description: "Studio audiovisuel créatif spécialisé en production vidéo, photographie, animation et design sonore."
+};
 
 export default function RootLayout({
   children,

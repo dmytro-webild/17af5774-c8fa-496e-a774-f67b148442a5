@@ -10,6 +10,7 @@ import ContactSplitForm from '@/components/sections/contact/ContactSplitForm';
 import FooterSimple from '@/components/sections/footer/FooterSimple';
 import { Sparkles, Play, Zap, Users, Lightbulb, Film } from 'lucide-react';
 import { useState } from 'react';
+import Link from 'next/link';
 
 export default function LandingPage() {
   const [services, setServices] = useState([
@@ -36,7 +37,49 @@ export default function LandingPage() {
     { id: "project-4", name: "Production Musicale", price: "Audio", variant: "Design sonore", imageSrc: "http://img.b2bpic.net/free-photo/digital-mixer-recording-studio-with-computer-recording-music-background-sound-engineer-work-concept-creativity-show-business_169016-4693.jpg?_wi=2", imageAlt: "Projet production sonore", isFavorited: false }
   ]);
 
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [loginAttempts, setLoginAttempts] = useState(0);
+  const [isLocked, setIsLocked] = useState(false);
+  const [showLoginModal, setShowLoginModal] = useState(false);
+  const [loginForm, setLoginForm] = useState({ password: '' });
+
+  const ADMIN_PASSWORD = 'ink-frames-admin';
+  const MAX_ATTEMPTS = 3;
+  const LOCK_DURATION = 300000; // 5 minutes
+
+  const handleLoginAttempt = () => {
+    if (loginForm.password === ADMIN_PASSWORD) {
+      setIsAuthenticated(true);
+      setLoginAttempts(0);
+      setIsLocked(false);
+      setShowLoginModal(false);
+      setLoginForm({ password: '' });
+    } else {
+      const newAttempts = loginAttempts + 1;
+      setLoginAttempts(newAttempts);
+      if (newAttempts >= MAX_ATTEMPTS) {
+        setIsLocked(true);
+        setTimeout(() => {
+          setIsLocked(false);
+          setLoginAttempts(0);
+          setLoginForm({ password: '' });
+        }, LOCK_DURATION);
+      }
+    }
+  };
+
+  const handleLogout = () => {
+    setIsAuthenticated(false);
+    setLoginAttempts(0);
+    setIsLocked(false);
+    setShowLoginModal(false);
+  };
+
   const addService = () => {
+    if (!isAuthenticated) {
+      setShowLoginModal(true);
+      return;
+    }
     const newService = {
       id: String(services.length + 1).padStart(2, '0'),
       title: "Nouveau Service",      description: "Cliquez pour modifier cette description",      imageSrc: "",      imageAlt: "Nouveau service"
@@ -45,16 +88,28 @@ export default function LandingPage() {
   };
 
   const updateService = (index: number, field: string, value: string) => {
+    if (!isAuthenticated) {
+      setShowLoginModal(true);
+      return;
+    }
     const updated = [...services];
     updated[index] = { ...updated[index], [field]: value };
     setServices(updated);
   };
 
   const deleteService = (index: number) => {
+    if (!isAuthenticated) {
+      setShowLoginModal(true);
+      return;
+    }
     setServices(services.filter((_, i) => i !== index));
   };
 
   const addProcessStep = () => {
+    if (!isAuthenticated) {
+      setShowLoginModal(true);
+      return;
+    }
     const newStep = {
       id: String(processSteps.length + 1).padStart(2, '0'),
       title: "Nouvelle Étape",      description: "Cliquez pour modifier cette description",      imageSrc: "",      imageAlt: "Nouvelle étape"
@@ -63,16 +118,28 @@ export default function LandingPage() {
   };
 
   const updateProcessStep = (index: number, field: string, value: string) => {
+    if (!isAuthenticated) {
+      setShowLoginModal(true);
+      return;
+    }
     const updated = [...processSteps];
     updated[index] = { ...updated[index], [field]: value };
     setProcessSteps(updated);
   };
 
   const deleteProcessStep = (index: number) => {
+    if (!isAuthenticated) {
+      setShowLoginModal(true);
+      return;
+    }
     setProcessSteps(processSteps.filter((_, i) => i !== index));
   };
 
   const addPortfolioItem = () => {
+    if (!isAuthenticated) {
+      setShowLoginModal(true);
+      return;
+    }
     const newItem = {
       id: `project-${portfolio.length + 1}`,
       name: "Nouveau Projet",      price: "Catégorie",      variant: "Type de projet",      imageSrc: "",      imageAlt: "Nouveau projet",      isFavorited: false
@@ -81,12 +148,20 @@ export default function LandingPage() {
   };
 
   const updatePortfolioItem = (index: number, field: string, value: string) => {
+    if (!isAuthenticated) {
+      setShowLoginModal(true);
+      return;
+    }
     const updated = [...portfolio];
     updated[index] = { ...updated[index], [field]: value };
     setPortfolio(updated);
   };
 
   const deletePortfolioItem = (index: number) => {
+    if (!isAuthenticated) {
+      setShowLoginModal(true);
+      return;
+    }
     setPortfolio(portfolio.filter((_, i) => i !== index));
   };
 
@@ -103,6 +178,72 @@ export default function LandingPage() {
       secondaryButtonStyle="glass"
       headingFontWeight="extrabold"
     >
+      {showLoginModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+          <div className="bg-card rounded-lg p-8 w-full max-w-sm mx-4 shadow-2xl">
+            <h2 className="text-2xl font-bold text-foreground mb-4">Accès Sécurisé</h2>
+            <p className="text-foreground/70 mb-6">Veuillez entrer votre mot de passe administrateur.</p>
+            {isLocked && (
+              <div className="mb-4 p-3 bg-red-500/20 border border-red-500 rounded text-red-500 text-sm">
+                Trop de tentatives. Veuillez réessayer dans 5 minutes.
+              </div>
+            )}
+            {loginAttempts > 0 && loginAttempts < MAX_ATTEMPTS && !isLocked && (
+              <div className="mb-4 p-3 bg-yellow-500/20 border border-yellow-500 rounded text-yellow-600 text-sm">
+                Tentative {loginAttempts}/{MAX_ATTEMPTS}
+              </div>
+            )}
+            <input
+              type="password"
+              placeholder="Mot de passe"
+              value={loginForm.password}
+              onChange={(e) => setLoginForm({ password: e.target.value })}
+              onKeyPress={(e) => e.key === 'Enter' && !isLocked && handleLoginAttempt()}
+              disabled={isLocked}
+              className="w-full px-4 py-2 mb-4 bg-background border border-foreground/20 rounded-lg text-foreground placeholder-foreground/50 disabled:opacity-50"
+            />
+            <div className="flex gap-3">
+              <button
+                onClick={() => {
+                  setShowLoginModal(false);
+                  setLoginForm({ password: '' });
+                }}
+                className="flex-1 px-4 py-2 bg-secondary-cta text-secondary-cta-text rounded-lg font-semibold hover:opacity-80 transition disabled:opacity-50"
+                disabled={isLocked}
+              >
+                Annuler
+              </button>
+              <button
+                onClick={handleLoginAttempt}
+                disabled={isLocked}
+                className="flex-1 px-4 py-2 bg-primary-cta text-primary-cta-text rounded-lg font-semibold hover:opacity-80 transition disabled:opacity-50"
+              >
+                Connexion
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="fixed top-4 right-4 z-40">
+        {isAuthenticated && (
+          <button
+            onClick={handleLogout}
+            className="px-4 py-2 bg-primary-cta text-primary-cta-text rounded-lg font-semibold hover:opacity-80 transition text-sm"
+          >
+            Déconnexion
+          </button>
+        )}
+        {!isAuthenticated && (
+          <button
+            onClick={() => setShowLoginModal(true)}
+            className="px-4 py-2 bg-primary-cta text-primary-cta-text rounded-lg font-semibold hover:opacity-80 transition text-sm"
+          >
+            Admin
+          </button>
+        )}
+      </div>
+
       <div id="nav" data-section="nav">
         <NavbarStyleApple
           brandName="Ink Frames Studio"
@@ -170,23 +311,25 @@ export default function LandingPage() {
             useInvertedBackground={false}
             ariaLabel="Section services"
           />
-          <div className="flex gap-2 justify-center mt-8">
-            <button
-              onClick={addService}
-              className="px-6 py-3 bg-primary-cta text-primary-cta-text rounded-lg font-semibold hover:opacity-80 transition"
-            >
-              + Ajouter un service
-            </button>
-            <button
-              onClick={() => setServices(services.map((s, i) => ({
-                ...s,
-                imageSrc: prompt(`Entrez l'URL de l'image pour "${s.title}"`, s.imageSrc) || s.imageSrc
-              })))}
-              className="px-6 py-3 bg-secondary-cta text-secondary-cta-text rounded-lg font-semibold hover:opacity-80 transition"
-            >
-              📸 Gérer les images
-            </button>
-          </div>
+          {isAuthenticated && (
+            <div className="flex gap-2 justify-center mt-8">
+              <button
+                onClick={addService}
+                className="px-6 py-3 bg-primary-cta text-primary-cta-text rounded-lg font-semibold hover:opacity-80 transition"
+              >
+                + Ajouter un service
+              </button>
+              <button
+                onClick={() => setServices(services.map((s, i) => ({
+                  ...s,
+                  imageSrc: prompt(`Entrez l'URL de l'image pour "${s.title}"`, s.imageSrc) || s.imageSrc
+                })))}
+                className="px-6 py-3 bg-secondary-cta text-secondary-cta-text rounded-lg font-semibold hover:opacity-80 transition"
+              >
+                📸 Gérer les images
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
@@ -220,23 +363,25 @@ export default function LandingPage() {
             useInvertedBackground={false}
             ariaLabel="Section processus"
           />
-          <div className="flex gap-2 justify-center mt-8">
-            <button
-              onClick={addProcessStep}
-              className="px-6 py-3 bg-primary-cta text-primary-cta-text rounded-lg font-semibold hover:opacity-80 transition"
-            >
-              + Ajouter une étape
-            </button>
-            <button
-              onClick={() => setProcessSteps(processSteps.map((s, i) => ({
-                ...s,
-                imageSrc: prompt(`Entrez l'URL de l'image pour "${s.title}"`, s.imageSrc) || s.imageSrc
-              })))}
-              className="px-6 py-3 bg-secondary-cta text-secondary-cta-text rounded-lg font-semibold hover:opacity-80 transition"
-            >
-              📸 Gérer les images
-            </button>
-          </div>
+          {isAuthenticated && (
+            <div className="flex gap-2 justify-center mt-8">
+              <button
+                onClick={addProcessStep}
+                className="px-6 py-3 bg-primary-cta text-primary-cta-text rounded-lg font-semibold hover:opacity-80 transition"
+              >
+                + Ajouter une étape
+              </button>
+              <button
+                onClick={() => setProcessSteps(processSteps.map((s, i) => ({
+                  ...s,
+                  imageSrc: prompt(`Entrez l'URL de l'image pour "${s.title}"`, s.imageSrc) || s.imageSrc
+                })))}
+                className="px-6 py-3 bg-secondary-cta text-secondary-cta-text rounded-lg font-semibold hover:opacity-80 transition"
+              >
+                📸 Gérer les images
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
@@ -256,23 +401,25 @@ export default function LandingPage() {
             useInvertedBackground={false}
             ariaLabel="Section portfolio"
           />
-          <div className="flex gap-2 justify-center mt-8">
-            <button
-              onClick={addPortfolioItem}
-              className="px-6 py-3 bg-primary-cta text-primary-cta-text rounded-lg font-semibold hover:opacity-80 transition"
-            >
-              + Ajouter un projet
-            </button>
-            <button
-              onClick={() => setPortfolio(portfolio.map((p, i) => ({
-                ...p,
-                imageSrc: prompt(`Entrez l'URL de l'image pour "${p.name}"`, p.imageSrc) || p.imageSrc
-              })))}
-              className="px-6 py-3 bg-secondary-cta text-secondary-cta-text rounded-lg font-semibold hover:opacity-80 transition"
-            >
-              📸 Gérer les images
-            </button>
-          </div>
+          {isAuthenticated && (
+            <div className="flex gap-2 justify-center mt-8">
+              <button
+                onClick={addPortfolioItem}
+                className="px-6 py-3 bg-primary-cta text-primary-cta-text rounded-lg font-semibold hover:opacity-80 transition"
+              >
+                + Ajouter un projet
+              </button>
+              <button
+                onClick={() => setPortfolio(portfolio.map((p, i) => ({
+                  ...p,
+                  imageSrc: prompt(`Entrez l'URL de l'image pour "${p.name}"`, p.imageSrc) || p.imageSrc
+                })))}
+                className="px-6 py-3 bg-secondary-cta text-secondary-cta-text rounded-lg font-semibold hover:opacity-80 transition"
+              >
+                📸 Gérer les images
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
