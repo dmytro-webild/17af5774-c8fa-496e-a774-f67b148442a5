@@ -9,8 +9,87 @@ import ProductCardFour from '@/components/sections/product/ProductCardFour';
 import ContactSplitForm from '@/components/sections/contact/ContactSplitForm';
 import FooterSimple from '@/components/sections/footer/FooterSimple';
 import { Sparkles, Play, Zap, Users, Lightbulb, Film } from 'lucide-react';
+import { useState } from 'react';
 
 export default function LandingPage() {
+  const [services, setServices] = useState([
+    { id: "01", title: "Production Vidéo", description: "Création d'images fortes et de récits visuels captivants pour vos projets", imageSrc: "http://img.b2bpic.net/free-photo/professional-camera-tripod_1268-20722.jpg?_wi=2", imageAlt: "Production vidéo" },
+    { id: "02", title: "Photographie", description: "Capture de moments uniques transformés en œuvres visuelles mémorables", imageSrc: "http://img.b2bpic.net/free-photo/young-woman-looking-camera-red-background-high-quality-photo_114579-60919.jpg?_wi=2", imageAlt: "Photographie professionnelle" },
+    { id: "03", title: "Animation & Motion Design", description: "Animation 2D/3D et motion design pour donner vie à vos idées", imageSrc: "http://img.b2bpic.net/free-photo/software-developer-home-office-coding-desktop-using-ai-powered-script_482257-121012.jpg?_wi=2", imageAlt: "Animation et motion design" },
+    { id: "04", title: "Production Sonore", description: "Création de bande sonore, prise de son et design audio immersif", imageSrc: "http://img.b2bpic.net/free-photo/digital-mixer-recording-studio-with-computer-recording-music-background-sound-engineer-work-concept-creativity-show-business_169016-4693.jpg?_wi=1", imageAlt: "Production sonore" },
+    { id: "05", title: "Montage & Post-Production", description: "Montage vidéo professionnel et post-production créative", imageSrc: "http://img.b2bpic.net/free-photo/professional-camera-tripod_1268-20722.jpg?_wi=3", imageAlt: "Montage vidéo" },
+    { id: "06", title: "Storytelling & Narration", description: "Écriture scénaristique et narration visuelle pour raconter votre histoire", imageSrc: "http://img.b2bpic.net/free-photo/filmstrips-with-popcorn-camera_23-2147807388.jpg?_wi=2", imageAlt: "Storytelling créatif" },
+    { id: "07", title: "Catering pour Tournages", description: "Service de catering professionnel adapté aux besoins de vos équipes de production", imageSrc: "http://img.b2bpic.net/free-photo/professional-camera-tripod_1268-20722.jpg?_wi=4", imageAlt: "Catering pour tournages" }
+  ]);
+
+  const [processSteps, setProcessSteps] = useState([
+    { id: "01", title: "Comprendre votre projet", description: "Découverte approfondie de votre vision, vos objectifs et votre audience", imageSrc: "http://img.b2bpic.net/free-photo/filmstrips-with-popcorn-camera_23-2147807388.jpg?_wi=3", imageAlt: "Découverte du projet" },
+    { id: "02", title: "Créer la direction artistique", description: "Élaboration d'une direction artistique cohérente et captivante", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=1", imageAlt: "Direction artistique" },
+    { id: "03", title: "Produire les images et le son", description: "Production de contenu visuel et sonore de qualité professionnelle", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=2", imageAlt: "Production audiovisuelle" },
+    { id: "04", title: "Livrer un contenu impactant", description: "Finalisation et livraison d'un contenu visuel mémorable et efficace", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=3", imageAlt: "Contenu final" }
+  ]);
+
+  const [portfolio, setPortfolio] = useState([
+    { id: "project-1", name: "Campagne Vidéo Commerciale", price: "Production", variant: "Vidéo professionnelle", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=4", imageAlt: "Projet campagne vidéo", isFavorited: false },
+    { id: "project-2", name: "Reportage Photographique", price: "Photography", variant: "Portfolio visuel", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=5", imageAlt: "Projet photographie", isFavorited: false },
+    { id: "project-3", name: "Animation Motion Design", price: "Animation", variant: "Motion & 3D", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=6", imageAlt: "Projet animation", isFavorited: false },
+    { id: "project-4", name: "Production Musicale", price: "Audio", variant: "Design sonore", imageSrc: "http://img.b2bpic.net/free-photo/digital-mixer-recording-studio-with-computer-recording-music-background-sound-engineer-work-concept-creativity-show-business_169016-4693.jpg?_wi=2", imageAlt: "Projet production sonore", isFavorited: false }
+  ]);
+
+  const addService = () => {
+    const newService = {
+      id: String(services.length + 1).padStart(2, '0'),
+      title: "Nouveau Service",      description: "Cliquez pour modifier cette description",      imageSrc: "",      imageAlt: "Nouveau service"
+    };
+    setServices([...services, newService]);
+  };
+
+  const updateService = (index: number, field: string, value: string) => {
+    const updated = [...services];
+    updated[index] = { ...updated[index], [field]: value };
+    setServices(updated);
+  };
+
+  const deleteService = (index: number) => {
+    setServices(services.filter((_, i) => i !== index));
+  };
+
+  const addProcessStep = () => {
+    const newStep = {
+      id: String(processSteps.length + 1).padStart(2, '0'),
+      title: "Nouvelle Étape",      description: "Cliquez pour modifier cette description",      imageSrc: "",      imageAlt: "Nouvelle étape"
+    };
+    setProcessSteps([...processSteps, newStep]);
+  };
+
+  const updateProcessStep = (index: number, field: string, value: string) => {
+    const updated = [...processSteps];
+    updated[index] = { ...updated[index], [field]: value };
+    setProcessSteps(updated);
+  };
+
+  const deleteProcessStep = (index: number) => {
+    setProcessSteps(processSteps.filter((_, i) => i !== index));
+  };
+
+  const addPortfolioItem = () => {
+    const newItem = {
+      id: `project-${portfolio.length + 1}`,
+      name: "Nouveau Projet",      price: "Catégorie",      variant: "Type de projet",      imageSrc: "",      imageAlt: "Nouveau projet",      isFavorited: false
+    };
+    setPortfolio([...portfolio, newItem]);
+  };
+
+  const updatePortfolioItem = (index: number, field: string, value: string) => {
+    const updated = [...portfolio];
+    updated[index] = { ...updated[index], [field]: value };
+    setPortfolio(updated);
+  };
+
+  const deletePortfolioItem = (index: number) => {
+    setPortfolio(portfolio.filter((_, i) => i !== index));
+  };
+
   return (
     <ThemeProvider
       defaultButtonVariant="hover-magnetic"
@@ -77,27 +156,38 @@ export default function LandingPage() {
       </div>
 
       <div id="services" data-section="services">
-        <FeatureCardThree
-          title="Nos Services"
-          description="Nous accompagnons vos projets à travers une gamme complète de services audiovisuels créatifs"
-          tag="Services Créatifs"
-          tagIcon={Zap}
-          tagAnimation="slide-up"
-          features={[
-            { id: "01", title: "Production Vidéo", description: "Création d'images fortes et de récits visuels captivants pour vos projets", imageSrc: "http://img.b2bpic.net/free-photo/professional-camera-tripod_1268-20722.jpg?_wi=2", imageAlt: "Production vidéo" },
-            { id: "02", title: "Photographie", description: "Capture de moments uniques transformés en œuvres visuelles mémorables", imageSrc: "http://img.b2bpic.net/free-photo/young-woman-looking-camera-red-background-high-quality-photo_114579-60919.jpg?_wi=2", imageAlt: "Photographie professionnelle" },
-            { id: "03", title: "Animation & Motion Design", description: "Animation 2D/3D et motion design pour donner vie à vos idées", imageSrc: "http://img.b2bpic.net/free-photo/software-developer-home-office-coding-desktop-using-ai-powered-script_482257-121012.jpg?_wi=2", imageAlt: "Animation et motion design" },
-            { id: "04", title: "Production Sonore", description: "Création de bande sonore, prise de son et design audio immersif", imageSrc: "http://img.b2bpic.net/free-photo/digital-mixer-recording-studio-with-computer-recording-music-background-sound-engineer-work-concept-creativity-show-business_169016-4693.jpg?_wi=1", imageAlt: "Production sonore" },
-            { id: "05", title: "Montage & Post-Production", description: "Montage vidéo professionnel et post-production créative", imageSrc: "http://img.b2bpic.net/free-photo/professional-camera-tripod_1268-20722.jpg?_wi=3", imageAlt: "Montage vidéo" },
-            { id: "06", title: "Storytelling & Narration", description: "Écriture scénaristique et narration visuelle pour raconter votre histoire", imageSrc: "http://img.b2bpic.net/free-photo/filmstrips-with-popcorn-camera_23-2147807388.jpg?_wi=2", imageAlt: "Storytelling créatif" },
-            { id: "07", title: "Catering pour Tournages", description: "Service de catering professionnel adapté aux besoins de vos équipes de production", imageSrc: "http://img.b2bpic.net/free-photo/professional-camera-tripod_1268-20722.jpg?_wi=4", imageAlt: "Catering pour tournages" }
-          ]}
-          textboxLayout="default"
-          gridVariant="bento-grid"
-          animationType="slide-up"
-          useInvertedBackground={false}
-          ariaLabel="Section services"
-        />
+        <div className="relative">
+          <FeatureCardThree
+            title="Nos Services"
+            description="Nous accompagnons vos projets à travers une gamme complète de services audiovisuels créatifs"
+            tag="Services Créatifs"
+            tagIcon={Zap}
+            tagAnimation="slide-up"
+            features={services}
+            textboxLayout="default"
+            gridVariant="bento-grid"
+            animationType="slide-up"
+            useInvertedBackground={false}
+            ariaLabel="Section services"
+          />
+          <div className="flex gap-2 justify-center mt-8">
+            <button
+              onClick={addService}
+              className="px-6 py-3 bg-primary-cta text-primary-cta-text rounded-lg font-semibold hover:opacity-80 transition"
+            >
+              + Ajouter un service
+            </button>
+            <button
+              onClick={() => setServices(services.map((s, i) => ({
+                ...s,
+                imageSrc: prompt(`Entrez l'URL de l'image pour "${s.title}"`, s.imageSrc) || s.imageSrc
+              })))}
+              className="px-6 py-3 bg-secondary-cta text-secondary-cta-text rounded-lg font-semibold hover:opacity-80 transition"
+            >
+              📸 Gérer les images
+            </button>
+          </div>
+        </div>
       </div>
 
       <div id="about" data-section="about">
@@ -116,46 +206,74 @@ export default function LandingPage() {
       </div>
 
       <div id="process" data-section="process">
-        <FeatureCardThree
-          title="Notre Méthode"
-          description="Un processus créatif structuré pour transformer vos idées en réalités visuelles impactantes"
-          tag="Processus Créatif"
-          tagIcon={Lightbulb}
-          tagAnimation="slide-up"
-          features={[
-            { id: "01", title: "Comprendre votre projet", description: "Découverte approfondie de votre vision, vos objectifs et votre audience", imageSrc: "http://img.b2bpic.net/free-photo/filmstrips-with-popcorn-camera_23-2147807388.jpg?_wi=3", imageAlt: "Découverte du projet" },
-            { id: "02", title: "Créer la direction artistique", description: "Élaboration d'une direction artistique cohérente et captivante", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=1", imageAlt: "Direction artistique" },
-            { id: "03", title: "Produire les images et le son", description: "Production de contenu visuel et sonore de qualité professionnelle", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=2", imageAlt: "Production audiovisuelle" },
-            { id: "04", title: "Livrer un contenu impactant", description: "Finalisation et livraison d'un contenu visuel mémorable et efficace", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=3", imageAlt: "Contenu final" }
-          ]}
-          textboxLayout="default"
-          gridVariant="timeline"
-          animationType="slide-up"
-          useInvertedBackground={false}
-          ariaLabel="Section processus"
-        />
+        <div className="relative">
+          <FeatureCardThree
+            title="Notre Méthode"
+            description="Un processus créatif structuré pour transformer vos idées en réalités visuelles impactantes"
+            tag="Processus Créatif"
+            tagIcon={Lightbulb}
+            tagAnimation="slide-up"
+            features={processSteps}
+            textboxLayout="default"
+            gridVariant="timeline"
+            animationType="slide-up"
+            useInvertedBackground={false}
+            ariaLabel="Section processus"
+          />
+          <div className="flex gap-2 justify-center mt-8">
+            <button
+              onClick={addProcessStep}
+              className="px-6 py-3 bg-primary-cta text-primary-cta-text rounded-lg font-semibold hover:opacity-80 transition"
+            >
+              + Ajouter une étape
+            </button>
+            <button
+              onClick={() => setProcessSteps(processSteps.map((s, i) => ({
+                ...s,
+                imageSrc: prompt(`Entrez l'URL de l'image pour "${s.title}"`, s.imageSrc) || s.imageSrc
+              })))}
+              className="px-6 py-3 bg-secondary-cta text-secondary-cta-text rounded-lg font-semibold hover:opacity-80 transition"
+            >
+              📸 Gérer les images
+            </button>
+          </div>
+        </div>
       </div>
 
       <div id="portfolio" data-section="portfolio">
-        <ProductCardFour
-          title="Notre Portfolio"
-          description="Découvrez nos projets audiovisuels et les histoires visuelles que nous avons créées"
-          tag="Projets"
-          tagIcon={Film}
-          tagAnimation="slide-up"
-          products={[
-            { id: "project-1", name: "Campagne Vidéo Commerciale", price: "Production", variant: "Vidéo professionnelle", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=4", imageAlt: "Projet campagne vidéo", isFavorited: false },
-            { id: "project-2", name: "Reportage Photographique", price: "Photography", variant: "Portfolio visuel", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=5", imageAlt: "Projet photographie", isFavorited: false },
-            { id: "project-3", name: "Animation Motion Design", price: "Animation", variant: "Motion & 3D", imageSrc: "http://img.b2bpic.net/free-photo/videographer-home-office-doing-video-montage-using-specialized-software_482257-118988.jpg?_wi=6", imageAlt: "Projet animation", isFavorited: false },
-            { id: "project-4", name: "Production Musicale", price: "Audio", variant: "Design sonore", imageSrc: "http://img.b2bpic.net/free-photo/digital-mixer-recording-studio-with-computer-recording-music-background-sound-engineer-work-concept-creativity-show-business_169016-4693.jpg?_wi=2", imageAlt: "Projet production sonore", isFavorited: false }
-          ]}
-          textboxLayout="default"
-          gridVariant="uniform-all-items-equal"
-          animationType="slide-up"
-          carouselMode="buttons"
-          useInvertedBackground={false}
-          ariaLabel="Section portfolio"
-        />
+        <div className="relative">
+          <ProductCardFour
+            title="Notre Portfolio"
+            description="Découvrez nos projets audiovisuels et les histoires visuelles que nous avons créées"
+            tag="Projets"
+            tagIcon={Film}
+            tagAnimation="slide-up"
+            products={portfolio}
+            textboxLayout="default"
+            gridVariant="uniform-all-items-equal"
+            animationType="slide-up"
+            carouselMode="buttons"
+            useInvertedBackground={false}
+            ariaLabel="Section portfolio"
+          />
+          <div className="flex gap-2 justify-center mt-8">
+            <button
+              onClick={addPortfolioItem}
+              className="px-6 py-3 bg-primary-cta text-primary-cta-text rounded-lg font-semibold hover:opacity-80 transition"
+            >
+              + Ajouter un projet
+            </button>
+            <button
+              onClick={() => setPortfolio(portfolio.map((p, i) => ({
+                ...p,
+                imageSrc: prompt(`Entrez l'URL de l'image pour "${p.name}"`, p.imageSrc) || p.imageSrc
+              })))}
+              className="px-6 py-3 bg-secondary-cta text-secondary-cta-text rounded-lg font-semibold hover:opacity-80 transition"
+            >
+              📸 Gérer les images
+            </button>
+          </div>
+        </div>
       </div>
 
       <div id="contact" data-section="contact">

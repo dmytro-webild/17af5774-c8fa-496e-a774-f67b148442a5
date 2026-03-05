@@ -1,57 +1,23 @@
 import type { Metadata } from "next";
-import { Halant } from "next/font/google";
 import { Inter } from "next/font/google";
-import { Open_Sans } from "next/font/google";
+import "./styles/variables.css";
 import "./globals.css";
-import { ServiceWrapper } from "@/components/ServiceWrapper";
-import Tag from "@/tag/Tag";
 
-const halant = Halant({
-  variable: "--font-halant",  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",  subsets: ["latin"],
-});
-
-const openSans = Open_Sans({
-  variable: "--font-open-sans",  subsets: ["latin"],
-});
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Ink Frames Studio | Production Audiovisuelle Créative",  description: "Studio audiovisuel créatif spécialisé dans la production vidéo, photographie et motion design. Transformez vos idées en images fortes.",  keywords: "production audiovisuelle, vidéo, photographie, motion design, création visuelle, storytelling",  metadataBase: new URL("https://inkframesstudio.com"),
-  alternates: {
-    canonical: "https://inkframesstudio.com"},
-  openGraph: {
-    title: "Ink Frames Studio",    description: "Chaque histoire mérite son image. Studio de production audiovisuelle créatif",    url: "https://inkframesstudio.com",    siteName: "Ink Frames Studio",    type: "website",    images: [
-      {
-        url: "https://webuild-dev.s3.eu-north-1.amazonaws.com/users/user_3AUMMLZxDgMkq8L9wreiohjEcgj/uploaded-1772718989120-u3bjsskr.png",        alt: "Ink Frames Studio - Logo"},
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",    title: "Ink Frames Studio",    description: "Production audiovisuelle et création visuelle",    images: ["https://webuild-dev.s3.eu-north-1.amazonaws.com/users/user_3AUMMLZxDgMkq8L9wreiohjEcgj/uploaded-1772718989120-u3bjsskr.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+  title: "Ink Frames Studio - Production Audiovisuelle",  description: "Studio audiovisuel créatif spécialisé en production vidéo, photographie, animation et design sonore."};
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <ServiceWrapper>
-        <body
-          className={`${halant.variable} ${inter.variable} ${openSans.variable} antialiased`}
-        >
-          <Tag />
-          {children}
-        
+    <html lang="fr">
+      <body className={inter.className}>
+        {children}
+      
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -1419,7 +1385,6 @@ export default function RootLayout({
           }}
         />
       </body>
-      </ServiceWrapper>
     </html>
   );
 }
